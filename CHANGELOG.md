@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+- Development dependencies updated: glob 14 (replaces dependabot #37), vite 6.4.6 (#38) and the transitive updates for cross-spawn (#36), source-map-js (#30), handlebars (#29), shell-quote (#28) and brace-expansion (#27). `@types/glob` is no longer needed.
+- `scripts/build.mjs` uses the promise API of glob ≥ 9 and keeps the previous sorted file order. The built `dist/` files are unchanged.
+- CI runs `npm run build` in addition to the tests.
+
 ## [5.3.3] - 2026-11-11
 
 ### Fixed
