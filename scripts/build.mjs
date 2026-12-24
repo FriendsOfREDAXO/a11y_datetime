@@ -1,7 +1,7 @@
 import fs from "fs-extra";
 import path from "path";
 import chokidar from "chokidar";
-import glob from "glob";
+import { glob } from "glob";
 import stylus from "stylus";
 import autoprefixer from "autoprefixer";
 import postcss from "postcss";
@@ -26,10 +26,10 @@ function logError(error) {
   console.error(error);
 }
 
-function globAsync(pattern) {
-  return new Promise((resolve, reject) => {
-    glob(pattern, (err, files) => (err ? reject(err) : resolve(files)));
-  });
+async function globAsync(pattern) {
+  // glob >= 9 returns paths unsorted and without the leading "./" – keep the old order and format.
+  const files = await glob(pattern, { posix: true });
+  return files.map((file) => (file.startsWith("./") ? file : `./${file}`)).sort();
 }
 
 async function readText(filePath) {
